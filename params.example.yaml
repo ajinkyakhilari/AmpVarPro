@@ -1,0 +1,35 @@
+# Example parameters: copy and edit paths, then:
+#   nextflow run main.nf -params-file params.yaml -profile local   (default without -profile: docker; also conda / singularity / apptainer)
+
+input_dir: /path/fastq_pass
+out_dir: /path/output
+reference: /path/PlasmoDB-61_Pfalciparum3D7_Genome.fasta
+threads: 8
+
+# read filtering (chopper)
+min_qual: 10
+min_len: 1000
+max_len: 2500
+
+# regions / primers
+regions: /path/Pf-regions.bed
+do_ivar_trim: true
+primer_bed: /path/Primer-15.bed
+
+# per-amplicon downsampling
+cap_depth: 200
+
+# Clair3
+clair3_model: r1041_e82_400bps_sup_v500     # or: clair3_model_dir: /path/models/r941_prom_sup_g5014
+clair3_ploidy: haploid_sensitive            # haploid_sensitive | haploid_precise | diploid
+clair3_platform: ont
+
+# snpEff
+snpeff_db: pf3d7-61
+# snpeff_config: /path/snpEff/snpEff.config
+
+# software (only for the matching profile)
+# conda_env: /path/to/existing/env           # -profile conda: reuse your env instead of building new ones
+# clair3_conda_env: /path/to/clair3/env
+# ampvarpro_container: ampvarpro:latest       # -profile docker/singularity/apptainer
+# clair3_container: hkubal/clair3:latest
